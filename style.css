@@ -1,0 +1,552 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  color: #4a1128;
+
+  /* Full-screen baby pink image background */
+  background-color: #ffc5d9;
+  background-image: url("photos/image.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.hero {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  width: 100%;
+
+  /* Same baby pink image filling the whole page */
+  background-color: #ffc5d9;
+  background-image: url("photos/image.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+}
+
+.hero-content {
+  max-width: 700px;
+}
+
+.hero-content h1 {
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  margin-bottom: 16px;
+}
+
+.hero-content p {
+  font-size: clamp(1rem, 2.5vw, 1.25rem);
+  line-height: 1.6;
+}
+
+/* Stylish lettering on index.html only (body class="home-page") */
+.home-page .hero-content h1 {
+  font-family: "Great Vibes", cursive;
+  font-weight: 400;
+  font-size: clamp(4rem, 11vw, 7.5rem);
+  line-height: 1.15;
+}
+
+.home-page .hero-content p {
+  font-family: "Dancing Script", cursive;
+  font-weight: 700;
+  font-size: clamp(1.7rem, 4vw, 2.4rem);
+  line-height: 1.4;
+}
+
+/* "Open My Heart" text + heart button at the bottom center (index.html) */
+.bottom-action {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.open-my-heart {
+  font-family: "Great Vibes", cursive;
+  font-weight: 400;
+  font-size: clamp(2rem, 5vw, 2.6rem);
+  line-height: 1.1;
+  color: #4a1128;
+  white-space: nowrap;
+}
+
+/* Heart button to touch, below the "Open My Heart" text */
+.heart-btn {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 2px solid rgba(74, 17, 40, 0.65);
+  background: rgba(255, 255, 255, 0.35);
+  color: #4a1128;
+
+  font-size: 32px;
+  line-height: 1;
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  transition: transform 0.2s ease, color 0.2s ease,
+    border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.heart-btn:hover {
+  transform: scale(1.08);
+}
+
+.heart-btn:active {
+  transform: scale(0.95);
+}
+
+/* Gentle pulse so visitors know the heart is there to touch */
+.heart-btn {
+  animation: heart-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes heart-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.07);
+  }
+}
+
+/* Password lock screen (index.html): page content stays hidden until unlocked */
+body.locked .hero {
+  display: none;
+}
+
+.lock-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background-color: #ffc5d9;
+  background-image: url("photos/image.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.lock-screen.hidden {
+  display: none;
+}
+
+.lock-card {
+  width: min(92vw, 380px);
+  padding: 36px 28px;
+  text-align: center;
+  background: #fffdf5;
+  border: 3px solid #ff8fab;
+  outline: 2px solid #a4133c;
+  outline-offset: 4px;
+  border-radius: 16px;
+  box-shadow: 0 20px 50px rgba(74, 17, 40, 0.35);
+}
+
+.lock-card.shake {
+  animation: lock-shake 0.4s ease;
+}
+
+@keyframes lock-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-8px);
+  }
+  75% {
+    transform: translateX(8px);
+  }
+}
+
+.lock-icon {
+  font-size: 3rem;
+  line-height: 1;
+  margin-bottom: 10px;
+}
+
+.lock-title {
+  font-family: "Great Vibes", cursive;
+  font-size: clamp(2.4rem, 8vw, 3rem);
+  line-height: 1.15;
+  color: #a4133c;
+  margin-bottom: 8px;
+}
+
+.lock-text {
+  font-family: "Dancing Script", cursive;
+  font-weight: 700;
+  font-size: 1.3rem;
+  line-height: 1.4;
+  color: #4a1128;
+  margin-bottom: 20px;
+}
+
+.lock-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.password-row {
+  display: flex;
+  gap: 8px;
+}
+
+.password-row input {
+  flex: 1;
+  min-width: 0;
+  padding: 13px 16px;
+  border: 2px solid rgba(74, 17, 40, 0.5);
+  border-radius: 999px;
+  font-size: 1rem;
+  color: #4a1128;
+  background: #ffffff;
+}
+
+.password-row input:focus {
+  outline: 3px solid #ff8fab;
+  outline-offset: 2px;
+  border-color: #a4133c;
+}
+
+.toggle-password-btn {
+  width: 48px;
+  flex-shrink: 0;
+  border: 2px solid rgba(74, 17, 40, 0.5);
+  border-radius: 50%;
+  background: rgba(255, 197, 217, 0.4);
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.unlock-btn {
+  padding: 13px 28px;
+  border: 2px solid #a4133c;
+  border-radius: 999px;
+  background: rgba(255, 45, 85, 0.15);
+  color: #a4133c;
+  font-family: "Dancing Script", cursive;
+  font-weight: 700;
+  font-size: 1.5rem;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.unlock-btn:hover {
+  transform: scale(1.04);
+  background: rgba(255, 45, 85, 0.3);
+}
+
+.lock-error {
+  margin-top: 14px;
+  font-weight: bold;
+  color: #c9184a;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+.heart-btn:focus-visible {
+  outline: 3px solid #4a1128;
+  outline-offset: 3px;
+}
+
+/* When clicked / liked */
+.heart-btn.liked {
+  color: #ff2d55;
+  border-color: #ff2d55;
+  background: rgba(255, 45, 85, 0.15);
+}
+
+/* Love letter page (love-letter.html):
+   letter written on a traditional paper page in front of the baby pink background */
+.letter-page .hero {
+  /* extra bottom space so the Back button sits on the pink, below the paper */
+  padding: 32px 20px 110px;
+  /* allow the outside-box photo to sit beside the paper, or wrap below it on narrow screens */
+  flex-wrap: wrap;
+  row-gap: 36px;
+  column-gap: 32px;
+}
+
+.paper {
+  background-color: #fffdf5;
+  background-image: linear-gradient(#fffdf5, #fff6e0);
+  color: #33302b;
+
+  width: min(92vw, 680px);
+  min-height: 60vh;
+  padding: clamp(28px, 6vw, 56px);
+  border-radius: 6px;
+  box-shadow: 0 20px 50px rgba(74, 17, 40, 0.35), 0 2px 8px rgba(0, 0, 0, 0.12);
+
+  text-align: left;
+}
+
+.letter-page .paper h1 {
+  font-family: "Great Vibes", cursive;
+  font-weight: 400;
+  font-size: clamp(3.2rem, 9vw, 5rem);
+  line-height: 1.2;
+  color: #a4133c;
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.letter-page .paper p {
+  font-family: "Dancing Script", cursive;
+  font-weight: 600;
+  font-size: clamp(1.35rem, 3.2vw, 1.7rem);
+  line-height: 1.55;
+  color: #33302b;
+  margin-bottom: 16px;
+}
+
+/* Couple photo at the side inside the paper box (love-letter.html).
+   Box and letter font stay the same — the photo floats and the letter wraps around it. */
+.couple-photo {
+  float: right;
+  width: clamp(170px, 42%, 230px);
+  margin: 4px 0 16px 20px;
+  padding: 8px 8px 2px;
+
+  background: #ffffff;
+  border: 3px solid #ff8fab;
+  outline: 2px solid #a4133c;
+  outline-offset: 4px;
+  border-radius: 10px;
+  box-shadow: 0 10px 24px rgba(74, 17, 40, 0.28);
+  transform: rotate(2deg);
+}
+
+.couple-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+
+.couple-photo figcaption {
+  font-family: "Dancing Script", cursive;
+  font-weight: 700;
+  font-size: 1.35rem;
+  line-height: 1.2;
+  color: #a4133c;
+  text-align: center;
+  padding: 4px 0 6px;
+}
+
+@media (max-width: 480px) {
+  .couple-photo {
+    float: none;
+    width: min(78%, 260px);
+    margin: 0 auto 20px;
+  }
+}
+
+/* Couple photo OUTSIDE the paper box, on the baby pink background (love-letter.html).
+   Same stylish double border as the inside photo, tilted the opposite way. */
+.couple-photo-outside {
+  width: clamp(240px, 28vw, 310px);
+  margin: 0;
+  padding: 10px 10px 4px;
+
+  background: #ffffff;
+  border: 3px solid #ff8fab;
+  outline: 2px solid #a4133c;
+  outline-offset: 4px;
+  border-radius: 12px;
+  box-shadow: 0 16px 36px rgba(74, 17, 40, 0.35);
+  transform: rotate(-3deg);
+}
+
+.couple-photo-outside img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+.couple-photo-outside figcaption {
+  text-align: center;
+  padding: 8px 4px 8px;
+}
+
+.couple-photo-outside .photo-label {
+  display: block;
+  font-family: "Great Vibes", cursive;
+  font-size: 2rem;
+  line-height: 1.2;
+  color: #a4133c;
+  margin-bottom: 4px;
+}
+
+.couple-photo-outside .photo-desc {
+  display: block;
+  font-family: "Dancing Script", cursive;
+  font-weight: 700;
+  font-size: 1.3rem;
+  line-height: 1.35;
+  color: #4a1128;
+}
+
+/* Third photo on the LEFT outside the box — letter stays in the middle.
+   Same border/fonts as the right-side photo, tilted the opposite way. */
+.couple-photo-left {
+  transform: rotate(3deg);
+}
+
+/* Left column beside the letter: 3rd love photo on top, 4th love photo below it.
+   The letter (paper box) stays in the middle, 2nd love photo stays on the right. */
+.side-photos-left {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 36px;
+}
+
+/* Fourth photo (tall portrait) at the bottom of the left column, slightly narrower */
+.couple-photo-left-below {
+  width: clamp(215px, 24vw, 265px);
+  transform: rotate(-2deg);
+}
+
+/* Right column beside the letter: 2nd love photo on top, new photo below it (emoji only, no description) */
+.side-photos-right {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 36px;
+}
+
+.couple-photo-right-below {
+  transform: rotate(2deg);
+}
+
+.couple-photo-right-below .photo-emoji {
+  display: block;
+  font-size: 2rem;
+  line-height: 1.2;
+}
+
+/* Bhavana's solo photo at the TOP-LEFT of the letter in love-letter-2.html:
+   left of the paper box, aligned with its top (tall portrait, slightly narrower) */
+.bhavana-photo {
+  align-self: flex-start;
+  width: clamp(215px, 24vw, 265px);
+  transform: rotate(3deg);
+}
+
+/* Left column in love-letter-2.html stays aligned with the TOP of the letter */
+.bhavana-left-column {
+  align-self: flex-start;
+}
+
+/* Second Bhavana photo below the first one in the left column (tall portrait, opposite tilt) */
+.bhavana-photo-below {
+  width: clamp(215px, 24vw, 265px);
+  transform: rotate(-3deg);
+}
+
+/* Third Bhavana photo below the second one in the left column (tall portrait, tilt alternates back) */
+.bhavana-photo-below-2 {
+  width: clamp(215px, 24vw, 265px);
+  transform: rotate(3deg);
+}
+
+/* Fourth Bhavana photo below the third one in the left column (near-square childhood photo, opposite tilt) */
+.bhavana-photo-below-3 {
+  width: clamp(215px, 24vw, 265px);
+  transform: rotate(-3deg);
+}
+
+/* Telugu caption in the stylish Telugu font already loaded on that page */
+.telugu-page .telugu-caption {
+  font-family: "Akaya Telivigala", "Noto Serif Telugu", serif;
+  font-weight: 400;
+  font-size: 1.5rem;
+  line-height: 1.6;
+  color: #a4133c;
+}
+
+/* Stylish Telugu lettering on love-letter-2.html only (body class="telugu-page").
+   Dancing Script has no Telugu glyphs, so Telugu text needs a Telugu font:
+   Akaya Telivigala (handwritten look) with Noto Serif Telugu as fallback. */
+.telugu-page .paper p {
+  font-family: "Akaya Telivigala", "Noto Serif Telugu", serif;
+  font-weight: 400;
+  font-size: clamp(1.55rem, 3.6vw, 1.95rem);
+  line-height: 1.75;
+}
+
+/* Bottom navigation buttons (Back / Next), centered below the paper */
+.page-nav {
+  position: absolute;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: 92vw;
+}
+
+.back-btn,
+.next-btn {
+  padding: 12px 28px;
+  border-radius: 999px;
+  border: 2px solid rgba(74, 17, 40, 0.65);
+  background: rgba(255, 255, 255, 0.35);
+  color: #4a1128;
+  text-decoration: none;
+  font-size: 16px;
+  cursor: pointer;
+
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.back-btn:hover,
+.next-btn:hover {
+  transform: scale(1.05);
+  background: rgba(255, 45, 85, 0.2);
+}

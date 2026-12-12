@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Baby Pink Background</title>
+
+  <!-- Stylish fonts for this page only: Great Vibes (heading) + Dancing Script (text) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Great+Vibes&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="home-page locked">
+  <!-- Password screen: shown first. Correct password reveals index.html below. -->
+  <div id="lockScreen" class="lock-screen">
+    <div class="lock-card" id="lockCard">
+      <div class="lock-icon" aria-hidden="true">&#128274;</div>
+      <p class="lock-title">Enter Password</p>
+      <p class="lock-text">This page is private. Please enter the password to open it.</p>
+
+      <form id="passwordForm" class="lock-form">
+        <label class="sr-only" for="passwordInput">Password</label>
+        <div class="password-row">
+          <input
+            id="passwordInput"
+            type="password"
+            placeholder="Enter password"
+            autocomplete="current-password"
+            required
+          />
+          <button id="togglePasswordBtn" class="toggle-password-btn" type="button" aria-label="Show password" title="Show / hide password">&#128065;&#65039;</button>
+        </div>
+        <button id="unlockBtn" class="unlock-btn" type="submit">Unlock &#10084;</button>
+      </form>
+
+      <p id="lockError" class="lock-error" role="alert" hidden>Wrong password. Please try again.</p>
+    </div>
+  </div>
+
+  <main class="hero">
+    <div class="hero-content">
+      <h1> dearest bhavana</h1>
+      <p>this is you</p>
+    </div>
+
+    <div class="bottom-action">
+      <p class="open-my-heart">Open My Heart</p>
+      <button class="heart-btn" id="heartBtn" type="button" aria-label="Open my heart — open love letter" title="Touch the heart to open my heart">&#10084;</button>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
